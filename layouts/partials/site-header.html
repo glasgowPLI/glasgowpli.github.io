@@ -1,0 +1,32 @@
+{{ $home := .Site.Home }}
+{{ $current := .RelPermalink }}
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav-shell" aria-label="Primary navigation">
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ .Site.Title }} home">
+      <span class="brand-mark" aria-hidden="true">PLI</span>
+      <span class="brand-text">
+        <span class="university-label">University of Glasgow</span>
+        <strong>{{ $home.Params.short_title }}</strong>
+        <span class="lab-subtitle">{{ $home.Params.subtitle }}</span>
+      </span>
+    </a>
+
+    <div class="nav-links">
+      {{ $nav := slice
+        (dict "href" "/" "label" "Home")
+        (dict "href" "/people/" "label" "People")
+        (dict "href" "/publications/" "label" "Publications")
+        (dict "href" "/projects/" "label" "Projects")
+        (dict "href" "/teaching/" "label" "Teaching")
+        (dict "href" "/seminars/" "label" "Seminars")
+        (dict "href" "/join-us/" "label" "Join Us")
+      }}
+      {{ range $nav }}
+        {{ $href := .href | relURL }}
+        <a href="{{ $href }}"{{ if eq $current $href }} aria-current="page"{{ end }}>{{ .label }}</a>
+      {{ end }}
+    </div>
+  </nav>
+</header>

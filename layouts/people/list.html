@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  {{ partial "head.html" . }}
+  <body>
+    {{ partial "site-header.html" . }}
+
+    <main id="main" class="section page-section">
+      {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Content }}
+        <div class="page-copy">
+          {{ . }}
+        </div>
+      {{ end }}
+
+      <section class="page-subsection" aria-labelledby="lab-members-title">
+        <h2 id="lab-members-title" class="section-subtitle">Lab Members</h2>
+        <div class="people-grid">
+          {{ range sort (where .Site.RegularPages "Section" "people") "Weight" }}
+            {{ partial "person-card.html" . }}
+          {{ end }}
+        </div>
+      </section>
+
+      {{ with .Site.GetPage "former-members" }}
+        <section class="page-subsection section-former-members" aria-labelledby="former-members-title">
+          <h2 id="former-members-title" class="section-subtitle">{{ .Title }}</h2>
+          {{ $formerMembers := sort (where $.Site.RegularPages "Section" "former-members") "Weight" }}
+          {{ if gt (len $formerMembers) 0 }}
+            <div class="people-grid former-people-grid">
+              {{ range $formerMembers }}
+                {{ partial "person-card.html" . }}
+              {{ end }}
+            </div>
+          {{ else }}
+            <div class="blank-section former-members-empty" aria-label="Former members will be added later"></div>
+          {{ end }}
+        </section>
+      {{ end }}
+    </main>
+
+    {{ partial "site-footer.html" . }}
+  </body>
+</html>

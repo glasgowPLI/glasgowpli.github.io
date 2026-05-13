@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  {{ partial "head.html" . }}
+  <body>
+    {{ partial "site-header.html" . }}
+
+    <main id="main" class="section page-section">
+      {{ with .CurrentSection }}
+        <p class="eyebrow"><a href="{{ .RelPermalink }}">Back to {{ .Title }}</a></p>
+      {{ end }}
+      <h1>{{ .Title }}</h1>
+      <div class="page-copy">
+        {{ .Content }}
+      </div>
+    </main>
+
+    {{ partial "site-footer.html" . }}
+  </body>
+</html>

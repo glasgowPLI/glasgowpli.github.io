@@ -1,0 +1,7 @@
+baseURL = "https://glasgowPLI.github.io"
+languageCode = "en-gb"
+title = "Glasgow Programming Language Implementation Lab"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+
+[markup.goldmark.renderer]
+unsafe = false

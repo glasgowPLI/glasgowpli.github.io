@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  {{ partial "head.html" . }}
+  <body>
+    {{ partial "site-header.html" . }}
+
+    <main id="main" class="section page-section">
+      {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Content }}
+        <div class="page-copy">
+          {{ . }}
+        </div>
+      {{ end }}
+
+      {{ if eq .Section "projects" }}
+        <div class="project-grid page-grid">
+          {{ range .Pages.ByWeight }}
+            {{ $project := . }}
+            <article class="project-card">
+              <p class="project-dates">{{ .Params.dates }}</p>
+              <h3>
+                {{ with .Params.project_url }}<a href="{{ . }}" target="_blank" rel="noreferrer">{{ $project.Title }}</a>{{ else }}{{ .Title }}{{ end }}
+              </h3>
+              {{ .Content }}
+            </article>
+          {{ end }}
+        </div>
+      {{ else if eq .Section "teaching" }}
+        <div class="teaching-layout page-list">
+          <ul>
+            {{ range .Pages.ByWeight }}
+              <li>{{ .Title }}</li>
+            {{ end }}
+          </ul>
+        </div>
+      {{ else if gt (len .Pages) 0 }}
+        <div class="publication-list page-list">
+          {{ range .Pages.ByWeight }}
+            <article class="publication-item">
+              <span class="pub-year">{{ with .Params.year }}{{ . }}{{ else }}{{ with .Params.dates }}{{ . }}{{ end }}{{ end }}</span>
+              <div>
+                <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                {{ .Summary }}
+              </div>
+            </article>
+          {{ end }}
+        </div>
+      {{ end }}
+    </main>
+
+    {{ partial "site-footer.html" . }}
+  </body>
+</html>

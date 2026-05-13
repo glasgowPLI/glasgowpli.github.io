@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Glasgow PLI">
+  <rect width="64" height="64" rx="10" fill="#011451"/>
+  <rect x="0" y="0" width="64" height="8" fill="#7d2239"/>
+  <rect x="0" y="56" width="64" height="8" fill="#4dbbc6"/>
+  <path d="M16 44V18h13.2c6.2 0 10 3.4 10 8.9 0 5.7-3.9 9.3-10.2 9.3h-5.8V44H16Zm7.2-13.9h5.2c2.3 0 3.7-1.2 3.7-3.1 0-1.9-1.4-3-3.7-3h-5.2v6.1Z" fill="#ffffff"/>
+  <path d="M42.5 44V18h7.2v19.7H60V44H42.5Z" fill="#f2d25c"/>
+</svg>
