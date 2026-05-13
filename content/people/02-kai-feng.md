@@ -1,12 +1,12 @@
 ---
 title: "Kai Feng"
-name: "Kai Feng"
+name: "Dr Kai Feng"
 role: "PostDoc researcher"
 initials: "KF"
 homepage: "https://www.gla.ac.uk/pgrs/kaifeng/"
-scholar: "https://scholar.google.com/scholar?q=Kai+Feng+Sizzler+PLC+University+of+Glasgow"
+scholar: "https://scholar.google.com/citations?user=CBEuT-IAAAAJ&hl=en&oi=ao"
 github: "https://github.com/MaksimFeng"
-email: "k.feng.2@research.gla.ac.uk"
+email: "kai.feng@glasgow.ac.uk"
 image: "/assets/people/kai-feng.svg"
 image_alt: "Cat avatar for Kai Feng"
 weight: 2

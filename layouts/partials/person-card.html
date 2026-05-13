@@ -30,7 +30,8 @@
       </a>
     {{ end }}
     {{ with .Params.email }}
-      <a class="icon-link" href="mailto:{{ . }}" aria-label="Email {{ $person.Params.name }}" title="Email">
+      {{ $email := strings.TrimSpace . }}
+      <a class="icon-link" href="mailto:{{ $email }}" aria-label="Email {{ $person.Params.name }}" title="Email">
         <img src="{{ "assets/icons/email.svg" | relURL }}" alt="" aria-hidden="true">
         <span class="sr-only">Email</span>
       </a>

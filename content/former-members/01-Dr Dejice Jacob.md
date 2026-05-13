@@ -5,10 +5,10 @@ role: "Formal PhD student and PostDoc researcher"
 initials: "DJ"
 homepage: "https://www.dcs.gla.ac.uk/~jacobd/"
 scholar: "https://scholar.google.com/citations?user=Mg1Pr3EAAAAJ&hl=en&oi=ao"
-github: "https://www.dcs.gla.ac.uk/~jacobd/index.html"
-email: " dejice.jacob@glasgow.ac.uk"
+github: "https://github.com/djichthys"
+email: "dejice.jacob@glasgow.ac.uk"
 image: "/assets/people/dejice_jacob.jpg"
-image_alt: "Cat avatar"
+image_alt: "Headshot of Dr Dejice Jacob"
 weight: 2
 ---
 
