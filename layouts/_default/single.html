@@ -1,19 +1,59 @@
-<!doctype html>
-<html lang="en">
-  {{ partial "head.html" . }}
-  <body>
-    {{ partial "site-header.html" . }}
-
-    <main id="main" class="section page-section">
-      {{ with .CurrentSection }}
-        <p class="eyebrow"><a href="{{ .RelPermalink }}">Back to {{ .Title }}</a></p>
-      {{ end }}
-      <h1>{{ .Title }}</h1>
-      <div class="page-copy">
-        {{ .Content }}
+{{ define "main" }}
+{{ if eq .Section "projects" }}
+  <article class="wrap page prose">
+    <a class="more" href="{{ .CurrentSection.RelPermalink }}">← {{ .CurrentSection.Title }}</a>
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Params.dates }}</p>
+    {{ .Content }}
+    <a href="{{ .Params.project_url }}">Project details ↗</a>
+  </article>
+{{ else }}
+  {{ partial "page-heading.html" . }}
+  <div class="wrap page">
+    {{ if eq .File.ContentBaseName "join-us" }}
+      <div class="join-layout">
+        <div class="prose">{{ .Content }}</div>
+        {{ with site.GetPage "/people" }}
+          {{ range where .Params.members "id" .Params.contact }}
+            <aside class="contact">
+              <h2>Contact</h2>
+              <p>{{ .name }}<br>{{ .role }}</p>
+              <a href="mailto:{{ .email }}">{{ .email }}</a>
+            </aside>
+          {{ end }}
+        {{ end }}
       </div>
-    </main>
-
-    {{ partial "site-footer.html" . }}
-  </body>
-</html>
+    {{ else }}
+      {{ with .Content }}<div class="prose intro">{{ . }}</div>{{ end }}
+      {{ if eq .File.ContentBaseName "people" }}
+        {{ $members := .Params.members }}
+        <div data-entries="{{ len $members }}">
+          <section>
+            <h2>Researchers, students and graduates</h2>
+            <div class="people-grid">
+              {{ range where $members "status" "ne" "former" }}{{ partial "person-card.html" . }}{{ end }}
+            </div>
+          </section>
+          <section id="former-members">
+            {{ with where $members "status" "former" }}
+              <h2>Former members</h2>
+              <div class="people-grid">{{ range . }}{{ partial "person-card.html" . }}{{ end }}</div>
+            {{ end }}
+          </section>
+        </div>
+      {{ else if eq .File.ContentBaseName "teaching" }}
+        <div data-entries="{{ len .Params.topics }}">
+          {{ range .Params.topics }}
+            <article class="topic" id="{{ .id }}"><h2>{{ .title }}</h2><p>{{ .description | markdownify }}</p></article>
+          {{ end }}
+        </div>
+      {{ else if eq .File.ContentBaseName "seminars" }}
+        <div class="prose">
+          <h2>Upcoming talks</h2>
+          {{ partial "seminar-feed.html" 20 }}
+        </div>
+      {{ end }}
+    {{ end }}
+  </div>
+{{ end }}
+{{ end }}

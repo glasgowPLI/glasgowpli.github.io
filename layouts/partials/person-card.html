@@ -1,40 +1,17 @@
-{{ $person := . }}
-<article class="person-card{{ if .Params.highlight }} leader-card{{ end }}">
-  <div class="person-header">
-    {{ with .Params.image }}
-      <img class="person-photo" src="{{ . }}" alt="{{ $person.Params.image_alt | default (printf "Photo of %s" $person.Params.name) }}" width="108" height="108" loading="lazy">
-    {{ end }}
-    <div>
-      <p class="person-role">{{ .Params.role }}</p>
-      <h3>{{ .Params.name }}</h3>
+<article class="person" id="{{ .id }}">
+  <span class="initials" aria-hidden="true">
+    {{ .initials }}
+    {{ with .image }}<img src="{{ . }}" alt="" width="84" height="84" loading="lazy">{{ end }}
+  </span>
+  <div>
+    <h3>{{ .name }}</h3>
+    <p class="role">{{ .role }}</p>
+    <p>{{ .interests | markdownify }}</p>
+    <div class="person-links">
+      {{ with .homepage }}<a href="{{ . }}">{{ $.profile_label | default "Profile" }}</a>{{ end }}
+      {{ with .scholar }}<a href="{{ . }}">Google Scholar</a>{{ end }}
+      {{ with .github }}<a href="{{ . }}">GitHub</a>{{ end }}
+      {{ with .email }}<a href="mailto:{{ . }}" aria-label="Email {{ $.name }}">Email</a>{{ end }}
     </div>
-  </div>
-  <div class="person-focus">{{ .Content }}</div>
-  <div class="person-links" aria-label="Links for {{ .Params.name }}">
-    {{ with .Params.homepage }}
-      <a class="icon-link" href="{{ . }}" target="_blank" rel="noreferrer" aria-label="{{ $person.Params.name }} homepage" title="Homepage">
-        <img src="{{ "assets/icons/homepage.svg" | relURL }}" alt="" aria-hidden="true">
-        <span class="sr-only">Homepage</span>
-      </a>
-    {{ end }}
-    {{ with .Params.scholar }}
-      <a class="icon-link" href="{{ . }}" target="_blank" rel="noreferrer" aria-label="{{ $person.Params.name }} Google Scholar" title="Google Scholar">
-        <img src="{{ "assets/icons/scholar.svg" | relURL }}" alt="" aria-hidden="true">
-        <span class="sr-only">Google Scholar</span>
-      </a>
-    {{ end }}
-    {{ with .Params.github }}
-      <a class="icon-link" href="{{ . }}" target="_blank" rel="noreferrer" aria-label="{{ $person.Params.name }} GitHub" title="GitHub">
-        <img src="{{ "assets/icons/github.svg" | relURL }}" alt="" aria-hidden="true">
-        <span class="sr-only">GitHub</span>
-      </a>
-    {{ end }}
-    {{ with .Params.email }}
-      {{ $email := strings.TrimSpace . }}
-      <a class="icon-link" href="mailto:{{ $email }}" aria-label="Email {{ $person.Params.name }}" title="Email">
-        <img src="{{ "assets/icons/email.svg" | relURL }}" alt="" aria-hidden="true">
-        <span class="sr-only">Email</span>
-      </a>
-    {{ end }}
   </div>
 </article>

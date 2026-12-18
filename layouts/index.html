@@ -1,111 +1,72 @@
-{{ $home := .Site.Home }}
-<!doctype html>
-<html lang="en">
-  {{ partial "head.html" . }}
-  <body>
-    {{ partial "site-header.html" . }}
+{{ define "main" }}
+<section class="hero" aria-labelledby="lab">
+  <div class="wrap">
+    <img class="campus" src="/assets/gilmorehill.webp" width="1536" height="1024" alt="" fetchpriority="high">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ site.Params.school }}</p>
+      <h1 id="lab">{{ .Title }}</h1>
+      <p class="lede">{{ .Description }}</p>
+      <div class="actions">
+        <a class="button" href="/people/">Meet the lab <span aria-hidden="true">→</span></a>
+        <a class="more" href="#projects">Our research <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow">{{ $home.Params.eyebrow }}</p>
-          <h1 id="hero-title">{{ $home.Params.hero_title }}</h1>
-          <p class="hero-lede">{{ $home.Params.hero_lede }}</p>
+<div class="wrap highlights">
+  <section id="publications">
+    <div class="row-heading">
+      <h2>Selected publications</h2>
+      <a class="more" href="/publications/">All papers <span aria-hidden="true">→</span></a>
+    </div>
+    {{ range first 3 (partial "entries.html" (site.GetPage "/publications")) }}
+      {{ partial "paper.html" . }}
+    {{ end }}
+  </section>
+  <section id="news">
+    <div class="row-heading">
+      <h2>Latest news</h2>
+      <a class="more" href="/news/">All news <span aria-hidden="true">→</span></a>
+    </div>
+    {{ range first 3 (partial "entries.html" (site.GetPage "/news")) }}
+      <article class="news-item" data-entry="{{ .id }}">
+        <time datetime="{{ .date }}">{{ time.Format "2 January 2006" .date }}</time>
+        <h3><a href="{{ .news_url | default (printf "/news/#%s" .id) }}">{{ .title }}</a></h3>
+      </article>
+    {{ end }}
+  </section>
+</div>
 
-          <div class="hero-actions" aria-label="Featured sections">
-            <a class="action-link primary" href="{{ "/people/" | relURL }}">Meet the lab</a>
-            <a class="action-link" href="{{ "/publications/" | relURL }}">Selected papers</a>
-          </div>
-        </div>
+<section class="research" id="projects">
+  <div class="wrap">
+    <div class="row-heading" id="about">
+      <h2>Research projects</h2>
+      <a class="more" href="/projects/">All projects <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="prose">{{ .Content }}</div>
+    <div class="projects">
+      {{ range first 3 (where site.RegularPages "Section" "projects").ByWeight }}
+        {{ partial "project.html" (dict "item" .) }}
+      {{ end }}
+    </div>
+  </div>
+</section>
 
-        <aside class="news-panel" aria-labelledby="news-title">
-          <div class="news-panel-heading">
-            <p class="eyebrow">News</p>
-            <h2 id="news-title">Latest from Glasgow PLI</h2>
-          </div>
-          <div class="news-list">
-            {{ range first 4 (sort (where .Site.RegularPages "Section" "news") "Date" "desc") }}
-              {{ $news := . }}
-              <article class="news-item">
-                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
-                <h3>
-                  {{ with .Params.news_url }}<a href="{{ . }}" target="_blank" rel="noreferrer">{{ $news.Title }}</a>{{ else }}{{ .Title }}{{ end }}
-                </h3>
-                {{ .Content }}
-              </article>
-            {{ end }}
-            <p class="news-panel-more"><a href="{{ "/news/" | relURL }}">More news</a></p>
-          </div>
-        </aside>
-      </section>
-
-      <section class="section section-intro" id="about" aria-labelledby="about-title">
-        <div class="section-heading">
-          <h2 id="about-title">{{ $home.Params.about_title }}</h2>
-        </div>
-        <div class="intro-grid">
-          {{ $home.Content }}
-        </div>
-      </section>
-
-      <section class="section split-section" id="publications" aria-labelledby="publications-title">
-        <div class="section-heading">
-          <h2 id="publications-title">Latest Publications</h2>
-        </div>
-
-        <div class="publication-list">
-          {{ range first 4 (sort (where .Site.RegularPages "Section" "publications") "Weight") }}
-            <article class="publication-item">
-              <span class="pub-year">{{ .Params.year }}</span>
-              <div>
-                <h3>{{ .Title }}</h3>
-                {{ .Content }}
-              </div>
-            </article>
-          {{ end }}
-        </div>
-        <p class="section-more"><a href="{{ "/publications/" | relURL }}">View all publications</a></p>
-      </section>
-
-      <section class="section" id="projects" aria-labelledby="projects-title">
-        <div class="section-heading">
-          <h2 id="projects-title">Current and Recent Projects</h2>
-        </div>
-
-        <div class="project-grid">
-          {{ range first 4 (sort (where .Site.RegularPages "Section" "projects") "Weight") }}
-            {{ $project := . }}
-            <article class="project-card">
-              <p class="project-dates">{{ .Params.dates }}</p>
-              <h3>
-                {{ with .Params.project_url }}<a href="{{ . }}" target="_blank" rel="noreferrer">{{ $project.Title }}</a>{{ else }}{{ .Title }}{{ end }}
-              </h3>
-              {{ .Content }}
-            </article>
-          {{ end }}
-        </div>
-        <p class="section-more"><a href="{{ "/projects/" | relURL }}">View all projects</a></p>
-      </section>
-
-      <section class="section section-seminars" id="seminars" aria-labelledby="seminars-title">
-        <div class="section-heading">
-          <p class="eyebrow">Systems Seminars</p>
-          <h2 id="seminars-title">Upcoming Seminars</h2>
-        </div>
-        {{ partial "seminar-feed.html" (dict "limit" 4) }}
-        <p class="section-more"><a href="{{ "/seminars/" | relURL }}">View all seminars</a></p>
-      </section>
-
-      <section class="section join-preview" id="join-us" aria-labelledby="join-title">
-        <div class="section-heading">
-          <p class="eyebrow">Join Us</p>
-          <h2 id="join-title">Work with us on compilers, runtimes, and secure systems.</h2>
-        </div>
-        <p class="join-preview-copy">We welcome prospective PhD students, MSc project students, visiting researchers, and collaborators interested in practical programming language implementation research.</p>
-        <p class="section-more"><a href="{{ "/join-us/" | relURL }}">See opportunities</a></p>
-      </section>
-    </main>
-
-    {{ partial "site-footer.html" . }}
-  </body>
-</html>
+<div class="wrap highlights">
+  <section id="seminars">
+    <div class="row-heading">
+      <h2>Systems seminars</h2>
+      <a class="more" href="/seminars/">Seminars <span aria-hidden="true">→</span></a>
+    </div>
+    {{ partial "seminar-feed.html" 3 }}
+  </section>
+  {{ with site.GetPage "/join-us" }}
+    <section id="join-us">
+      <div class="row-heading"><h2>{{ .Title }}</h2></div>
+      <p>{{ .Description }}</p>
+      <a class="more" href="{{ .RelPermalink }}">Explore opportunities <span aria-hidden="true">→</span></a>
+    </section>
+  {{ end }}
+</div>
+{{ end }}

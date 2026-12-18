@@ -1,0 +1,15 @@
+{{ with .item }}
+<article class="project" id="{{ .File.ContentBaseName }}">
+  <p class="date">{{ .Params.dates }}</p>
+  {{ if $.standalone }}
+    <h2>{{ template "project-link" . }}</h2>
+  {{ else }}
+    <h3>{{ template "project-link" . }}</h3>
+  {{ end }}
+  {{ .Content }}
+</article>
+{{ end }}
+
+{{ define "project-link" }}
+  <a href="{{ .Params.project_url }}">{{ .Title }}<span class="external" aria-hidden="true">↗</span></a>
+{{ end }}

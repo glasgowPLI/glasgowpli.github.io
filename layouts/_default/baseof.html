@@ -1,0 +1,12 @@
+{{- partial "validate.html" . -}}
+<!doctype html>
+<html lang="en-GB">
+  {{ partial "head.html" . }}
+  <body>
+    {{ partial "site-header.html" . }}
+    <main id="main">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "site-footer.html" . }}
+  </body>
+</html>

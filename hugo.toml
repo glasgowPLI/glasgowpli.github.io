@@ -1,7 +1,14 @@
-baseURL = "https://glasgowPLI.github.io"
-languageCode = "en-gb"
+baseURL = "https://glasgowpli.github.io/"
+locale = "en-GB"
 title = "Glasgow Programming Language Implementation Lab"
-disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  shortTitle = "Glasgow PLI"
+  school = "School of Computing Science"
+  schoolURL = "https://www.gla.ac.uk/schools/computing/"
+  university = "University of Glasgow"
+  universityURL = "https://www.gla.ac.uk/"
 
 [markup.goldmark.renderer]
-unsafe = false
+  unsafe = false

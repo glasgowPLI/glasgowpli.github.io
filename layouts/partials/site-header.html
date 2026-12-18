@@ -1,32 +1,17 @@
-{{ $home := .Site.Home }}
-{{ $current := .RelPermalink }}
 <a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <nav class="nav-shell" aria-label="Primary navigation">
-    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ .Site.Title }} home">
-      <span class="brand-mark" aria-hidden="true">PLI</span>
-      <span class="brand-text">
-        <span class="university-label">University of Glasgow</span>
-        <strong>{{ $home.Params.short_title }}</strong>
-        <span class="lab-subtitle">{{ $home.Params.subtitle }}</span>
-      </span>
+<header class="site-header" id="top">
+  <div class="wrap masthead">
+    <a class="brand" href="/">
+      <img src="/favicon.svg?v={{ readFile "static/favicon.svg" | sha256 | first 10 }}" alt="" title="Haskell bind operator (>>=)" width="58" height="40">
+      <span>{{ site.Params.shortTitle }}<small>{{ site.Params.university }}</small></span>
     </a>
-
-    <div class="nav-links">
-      {{ $nav := slice
-        (dict "href" "/" "label" "Home")
-        (dict "href" "/people/" "label" "People")
-        (dict "href" "/publications/" "label" "Publications")
-        (dict "href" "/projects/" "label" "Projects")
-        (dict "href" "/teaching/" "label" "Teaching")
-        (dict "href" "/seminars/" "label" "Seminars")
-        (dict "href" "/join-us/" "label" "Join Us")
-      }}
-      {{ range $nav }}
-        {{ $href := .href | relURL }}
-        <a href="{{ $href }}"{{ if eq $current $href }} aria-current="page"{{ end }}>{{ .label }}</a>
+    <nav aria-label="Main">
+      {{ $section := .Section }}
+      {{ if and .IsPage (not $section) }}{{ $section = .File.ContentBaseName }}{{ end }}
+      {{ range slice "Home" "People" "Publications" "Projects" "Teaching" "Seminars" "News" "Join us" }}
+        {{ $slug := cond (eq . "Home") "" (urlize .) }}
+        <a href="{{ if $slug }}/{{ $slug }}/{{ else }}/{{ end }}"{{ if and (eq $slug $section) (ne $.Kind "404") }} aria-current="{{ cond (and $.IsPage $.Section) "location" "page" }}"{{ end }}>{{ . }}</a>
       {{ end }}
-    </div>
-  </nav>
+    </nav>
+  </div>
 </header>

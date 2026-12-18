@@ -5,14 +5,16 @@ on:
     branches:
       - main
   workflow_dispatch:
+  pull_request:
+  schedule:
+    # Refresh the Systems seminar programme even between content edits.
+    - cron: '17 6 * * *'
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 defaults:
@@ -30,27 +32,34 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v6
-
       - name: Install Hugo
         run: |
           HUGO_VERSION=0.160.0
-          curl -L -o hugo.tar.gz "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
-          tar -xzf hugo.tar.gz
+          curl -fsSL -o hugo.tar.gz "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          echo "9f24f829c773d2ddc894cc0dbc70c380a769583f23f6d112841ee8e7fd6f837f  hugo.tar.gz" | sha256sum -c -
+          tar -xzf hugo.tar.gz hugo
           sudo mv hugo /usr/local/bin/hugo
           hugo version
 
-      - name: Build with Hugo
-        run: |
-          hugo --gc --minify
+      - name: Refresh seminars
+        if: github.event_name != 'pull_request'
+        run: python3 scripts/seminars.py
+
+      - name: Build and check the site
+        run: python3 scripts/check.py --output public
 
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
 
   deploy:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -59,6 +68,9 @@ jobs:
     needs: build
 
     steps:
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

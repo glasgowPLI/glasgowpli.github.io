@@ -1,7 +1,6 @@
 ---
-title: "Projects"
-eyebrow: "Research Projects"
-description: "Current and recent research projects from the Glasgow Programming Language Implementation Lab."
+title: "Research projects"
+description: "Research on programming language implementation, performance, memory management and software security at Glasgow."
 ---
 
-Our projects explore practical compiler and runtime techniques for trustworthy, efficient, and secure software systems.
+How can we make programs run more efficiently while preserving the guarantees that programmers rely on? We investigate this question through compiler design, runtime systems, memory management and software testing.

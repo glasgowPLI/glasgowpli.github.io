@@ -1,16 +1,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {{ $home := .Site.Home }}
-  {{ $description := cond .IsHome $home.Params.hero_lede (.Params.description | default .Summary | plainify) }}
-  {{ with $description }}
-    <meta name="description" content="{{ . }}">
-  {{ end }}
-  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
-  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
-  <meta name="theme-color" content="#011451">
-  <link rel="stylesheet" href="{{ "styles.css?v=20260513-3" | relURL }}">
-  {{ if or .IsHome (eq .Section "seminars") }}
-    <script src="{{ "seminars.js" | relURL }}" defer></script>
-  {{ end }}
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Params.shortTitle }}{{ end }}</title>
+  <meta name="description" content="{{ .Description | default (.Summary | plainify) | default site.Title }}">
+  <meta name="theme-color" content="#102c4e">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="/favicon.svg?v={{ readFile "static/favicon.svg" | sha256 | first 10 }}" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v={{ readFile "static/styles.css" | sha256 | first 10 }}">
 </head>

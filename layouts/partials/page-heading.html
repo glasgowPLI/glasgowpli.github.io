@@ -1,0 +1,7 @@
+<div class="page-heading">
+  <div class="wrap">
+    <p class="eyebrow">{{ site.Params.school }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ if eq .File.ContentBaseName "join-us" }}<p class="lede">{{ .Description }}</p>{{ end }}
+  </div>
+</div>

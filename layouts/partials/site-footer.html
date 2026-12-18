@@ -1,4 +1,9 @@
-{{ $home := .Site.Home }}
 <footer class="site-footer">
-  <p>{{ $home.Params.footer }}</p>
+  <div class="wrap footer-inner">
+    <div>
+      <strong>{{ site.Title }}</strong>
+      <p><a href="{{ site.Params.schoolURL }}">{{ site.Params.school }}</a> · <a href="{{ site.Params.universityURL }}">{{ site.Params.university }}</a></p>
+    </div>
+    <a class="more" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
 </footer>

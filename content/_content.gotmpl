@@ -1,0 +1,37 @@
+{{/* Preserve bookmarked detail URLs after merging the original Markdown files.
+     Keep these virtual pages out of section lists and the sitemap. */}}
+{{ $redirects := dict
+  "former-members" "/people/#former-members"
+  "people/01-jeremy-singer" "/people/#jeremy-singer"
+  "people/02-kai-feng" "/people/#kai-feng"
+  "people/03-yuxin-qin" "/people/#yuxin-qin"
+  "people/04-jacob-trevor" "/people/#jacob-trevor"
+  "people/05-duncan-lowther" "/people/#duncan-lowther"
+  "former-members/01-dr-dejice-jacob" "/people/#dejice-jacob"
+  "teaching/01-functional-programming" "/teaching/#functional-programming"
+  "teaching/02-computational-thinking" "/teaching/#computational-thinking"
+  "teaching/03-professional-software-development" "/teaching/#professional-software-development"
+  "teaching/04-operating-systems" "/teaching/#operating-systems"
+  "teaching/05-java-object-oriented-software-engineering" "/teaching/#java-object-oriented-software-engineering"
+  "publications/2024-sizzler" "/publications/#2024-sizzler"
+  "publications/2024-wasm-memory" "/publications/#2024-wasm-memory"
+  "publications/2025-cheriot-micropython" "/publications/#2025-cheriot-micropython"
+  "publications/2025-securemind" "/publications/#2025-securemind"
+  "publications/2026-hardfuzz" "/publications/#2026-hardfuzz"
+  "publications/2026-interpreter-memory" "/publications/#2026-interpreter-memory"
+  "news/01-hardfuzz" "/news/#01-hardfuzz"
+  "news/02-cheriot-micropython" "/news/#02-cheriot-micropython"
+  "news/03-student-projects" "/news/#03-student-projects"
+  "news/ismm-2026" "/news/#ismm-2026"
+  "news/yuxin-qin-thesis" "/news/#yuxin-qin-thesis"
+}}
+{{ range $path, $target := $redirects }}
+  {{ $.AddPage (dict
+    "path" (printf "redirect-%s" (replace $path "/" "-"))
+    "url" (printf "/%s/" $path)
+    "layout" "redirect"
+    "params" (dict "target" $target)
+    "build" (dict "list" "never" "render" "always")
+    "sitemap" (dict "disable" true)
+  ) }}
+{{ end }}

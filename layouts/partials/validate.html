@@ -1,0 +1,25 @@
+{{ if and .IsPage (not .Draft) }}
+  {{ $file := .File.Path }}
+  {{ if not .Title }}{{ errorf "%s needs a title" $file }}{{ end }}
+  {{ if eq .Section "projects" }}
+    {{ if not (and .Params.dates .Params.project_url) }}{{ errorf "%s needs dates and project_url" $file }}{{ end }}
+  {{ else if eq .File.ContentBaseName "people" }}
+    {{ range .Params.members }}
+      {{ if not (and .id .name .role .initials .interests) }}
+        {{ errorf "%s: each person needs id, name, role, initials and interests" $file }}
+      {{ end }}
+      {{ if not (in (slice "current" "graduate" "former") .status) }}
+        {{ errorf "%s: %s needs status current, graduate or former" $file .name }}
+      {{ end }}
+    {{ end }}
+    {{ $contacts := where .Params.members "id" .Params.contact }}
+    {{ if or (ne (len $contacts) 1) (not (index $contacts 0).email) (ne (index $contacts 0).status "current") }}
+      {{ errorf "%s: contact must identify one current member with an email address" $file }}
+    {{ end }}
+  {{ else if eq .File.ContentBaseName "teaching" }}
+    {{ if not .Params.topics }}{{ errorf "%s needs a topics list" $file }}{{ end }}
+    {{ range .Params.topics }}
+      {{ if not (and .id .title .description) }}{{ errorf "%s: each topic needs id, title and description" $file }}{{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}

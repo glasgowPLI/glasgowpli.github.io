@@ -1,0 +1,17 @@
+{{ $doi := "" }}
+{{ with .doi }}{{ $doi = printf "https://doi.org/%s" . }}{{ end }}
+{{ $link := or .paper_url $doi .pdf }}
+<article class="paper" id="{{ .id }}">
+  <div class="venue">
+    <span>{{ .venue }}</span>
+    <time>{{ .year }}</time>
+  </div>
+  <div>
+    <h3><a href="{{ $link }}">{{ .title }}<span class="external" aria-hidden="true">↗</span></a></h3>
+    <p>{{ .authors }}</p>
+    {{ with .venue_full }}<p class="venue-name">{{ . }}</p>{{ end }}
+    {{ if and $doi (ne $link $doi) }}<a href="{{ $doi }}">DOI</a>{{ end }}
+    {{ if and .pdf (ne $link .pdf) }}<a href="{{ .pdf }}">PDF</a>{{ end }}
+    {{ with .github }}<a href="{{ . }}">GitHub</a>{{ end }}
+  </div>
+</article>

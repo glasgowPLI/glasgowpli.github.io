@@ -1,54 +1,34 @@
-<!doctype html>
-<html lang="en">
-  {{ partial "head.html" . }}
-  <body>
-    {{ partial "site-header.html" . }}
-
-    <main id="main" class="section page-section">
-      {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
-      <h1>{{ .Title }}</h1>
-      {{ with .Content }}
-        <div class="page-copy">
-          {{ . }}
-        </div>
+{{ define "main" }}
+{{ partial "page-heading.html" . }}
+<div class="wrap page">
+  {{ with .Content }}<div class="prose intro">{{ . }}</div>{{ end }}
+  {{ if eq .Section "projects" }}
+    <div class="projects" data-entries="{{ len .RegularPages }}">
+      {{ range .RegularPages.ByWeight }}{{ partial "project.html" (dict "item" . "standalone" true) }}{{ end }}
+    </div>
+  {{ else if eq .Section "publications" }}
+    {{ $papers := partial "entries.html" . }}
+    <div data-entries="{{ len $papers }}">
+      {{ range uniq (collections.Apply $papers "index" "." "year") }}
+        <section class="year">
+          <h2>{{ . }}</h2>
+          <div>{{ range where $papers "year" . }}{{ partial "paper.html" . }}{{ end }}</div>
+        </section>
       {{ end }}
-
-      {{ if eq .Section "projects" }}
-        <div class="project-grid page-grid">
-          {{ range .Pages.ByWeight }}
-            {{ $project := . }}
-            <article class="project-card">
-              <p class="project-dates">{{ .Params.dates }}</p>
-              <h3>
-                {{ with .Params.project_url }}<a href="{{ . }}" target="_blank" rel="noreferrer">{{ $project.Title }}</a>{{ else }}{{ .Title }}{{ end }}
-              </h3>
-              {{ .Content }}
-            </article>
-          {{ end }}
-        </div>
-      {{ else if eq .Section "teaching" }}
-        <div class="teaching-layout page-list">
-          <ul>
-            {{ range .Pages.ByWeight }}
-              <li>{{ .Title }}</li>
-            {{ end }}
-          </ul>
-        </div>
-      {{ else if gt (len .Pages) 0 }}
-        <div class="publication-list page-list">
-          {{ range .Pages.ByWeight }}
-            <article class="publication-item">
-              <span class="pub-year">{{ with .Params.year }}{{ . }}{{ else }}{{ with .Params.dates }}{{ . }}{{ end }}{{ end }}</span>
-              <div>
-                <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-                {{ .Summary }}
-              </div>
-            </article>
-          {{ end }}
-        </div>
+    </div>
+  {{ else if eq .Section "news" }}
+    {{ $items := partial "entries.html" . }}
+    <div class="archive" data-entries="{{ len $items }}">
+      {{ range $items }}
+        <article id="{{ .id }}">
+          <time datetime="{{ .date }}">{{ time.Format "2 January 2006" .date }}</time>
+          <div>
+            <h2>{{ if .news_url }}<a href="{{ .news_url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h2>
+            <p>{{ .summary | markdownify }}</p>
+          </div>
+        </article>
       {{ end }}
-    </main>
-
-    {{ partial "site-footer.html" . }}
-  </body>
-</html>
+    </div>
+  {{ end }}
+</div>
+{{ end }}

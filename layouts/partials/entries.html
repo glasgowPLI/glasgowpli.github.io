@@ -1,0 +1,29 @@
+{{/* Read each year once. Both the homepage and archives use this ordering. */}}
+{{ $entries := slice }}
+{{ $papers := eq .Section "publications" }}
+{{ $field := cond $papers "papers" "items" }}
+{{ $required := cond $papers (slice "id" "title" "authors" "venue") (slice "id" "title" "date" "summary") }}
+{{ range sort .RegularPages "File.BaseFileName" "desc" }}
+  {{ $file := .File.Path }}
+  {{ $year := .File.BaseFileName }}
+  {{ if not (findRE "^[0-9]{4}$" $year) }}{{ errorf "%s: use a four-digit filename such as 2027.md" $file }}{{ end }}
+  {{ if not (isset .Params $field) }}{{ errorf "%s: add the %s list" $file $field }}{{ end }}
+  {{ range $i, $entry := index .Params $field }}
+    {{ if and $entry.draft (not hugo.IsServer) }}{{ continue }}{{ end }}
+    {{ range $required }}
+      {{ if not (index $entry .) }}{{ errorf "%s: entry %d needs %s" $file (add $i 1) . }}{{ end }}
+    {{ end }}
+    {{ if $papers }}
+      {{ if not (or .paper_url .doi .pdf) }}{{ errorf "%s: %s needs paper_url, doi or pdf" $file .id }}{{ end }}
+    {{ else }}
+      {{ if not (findRE (printf "^%s-[0-9]{2}-[0-9]{2}$" $year) (string .date)) }}
+        {{ errorf "%s: %s needs a quoted date in %s-MM-DD format" $file .id $year }}
+      {{ else if (time.AsTime .date).After now }}
+        {{ continue }}
+      {{ end }}
+    {{ end }}
+    {{ $entries = $entries | append (merge $entry (dict "year" $year)) }}
+  {{ end }}
+{{ end }}
+{{ if not $papers }}{{ $entries = sort $entries "date" "desc" }}{{ end }}
+{{ return $entries }}

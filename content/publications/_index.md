@@ -1,7 +1,11 @@
 ---
 title: "Publications"
-eyebrow: "Research Outputs"
-description: "Selected publications from the Glasgow Programming Language Implementation Lab."
+description: "Selected research papers by Glasgow PLI members, with links to the University of Glasgow repository."
+cascade:
+  - target:
+      kind: page
+    build:
+      render: never
 ---
 
-Selected recent papers from the lab.
+Selected papers by lab members. Follow a title to find the abstract, citation and any available full text.
