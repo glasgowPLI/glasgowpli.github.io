@@ -91,8 +91,3 @@ The first command builds a clean production copy in a temporary directory. It ch
 
 Pull requests run the build checks without deploying. A push to `main`, a manual run or the scheduled build at 06:17 UTC refreshes seminars, checks the site and deploys to GitHub Pages. Check the Actions result and the affected public page after merging.
 
-## Maintenance notes
-
-- Run `python3 scripts/seminars.py` before starting the preview to refresh the [Systems seminar feed](https://samoa.dcs.gla.ac.uk/events/rest/Feed/rss/27). If the feed is unavailable, the calendar links remain visible. The generated `data/seminars.json` and `public/` directory stay out of version control.
-- [Legacy redirects](content/_content.gotmpl) preserve links to the former individual pages. New entries need no redirect. If an existing identifier changes, update any matching redirect and check the resulting link.
-- [Layouts](layouts/) control the pages and [styles.css](static/styles.css) controls typography and layout. The [lab mark](static/favicon.svg) depicts Haskell’s bind operator (`>>=`). The campus illustration is AI-generated.
