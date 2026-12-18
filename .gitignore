@@ -3,4 +3,4 @@ public/
 .DS_Store
 data/seminars.json
 __pycache__/
-output/playwright/
+output/
